@@ -7,10 +7,11 @@
 @props(['promo'])
 
 <aside
-  class="not-prose my-10 lg:my-14 flex flex-col gap-6 border-y border-[#19121e] py-9 md:flex-row md:items-center md:gap-12"
+  class="not-prose @container my-10 lg:my-14"
   aria-labelledby="{{ $promo['uid'] }}-title"
   data-newsletter="{{ $promo['source'] }}"
 >
+<div class="flex flex-col gap-6 border-y border-[#19121e] py-9 @2xl:flex-row @2xl:items-center @2xl:gap-12">
   <div class="flex min-w-0 flex-1 flex-col gap-2.5">
     <x-promo.eyebrow :label="$promo['eyebrow']" class="mb-0.5" />
 
@@ -25,7 +26,7 @@
     @endif
   </div>
 
-  <div class="flex w-full flex-col gap-2.5 md:w-[360px] md:shrink-0">
+  <div class="flex w-full flex-col gap-2.5 @2xl:w-[360px] @2xl:shrink-0">
     <form class="flex flex-col gap-2.5" novalidate>
 
       {{-- Honeypot --}}
@@ -67,4 +68,5 @@
     <p data-newsletter-error class="hidden font-poppins text-sm leading-relaxed text-red-700" role="alert"></p>
     <p data-newsletter-success class="hidden font-poppins text-sm leading-relaxed text-green-700" role="status"></p>
   </div>
+</div>
 </aside>
