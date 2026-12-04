@@ -6,12 +6,13 @@
   'label' => '',
   'type' => 'button',
   'iconSvg' => null,
+  'shape' => 'square',
 ])
 
 @php
   $tag = $href ? 'a' : 'button';
 
-  $base = 'inline-flex items-center justify-center font-poppins font-medium text-base leading-[26px] rounded-[2px] border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
+  $base = 'inline-flex items-center justify-center font-poppins font-medium text-base leading-[26px] border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
 
   // Kolor focus ringa siedzi w wariancie — na ciemnym tle (light / outline-light) ring jest biały.
   $variants = [
@@ -26,12 +27,19 @@
     'sm' => 'px-6 py-3',
   ];
 
+  // square — standard strony (2 px); rounded — miękkie karty (np. wstawka voucherowa, 8 px).
+  $shapes = [
+    'square' => 'rounded-[2px]',
+    'rounded' => 'rounded-lg',
+  ];
+
   $iconGap = $icon !== 'none' ? 'gap-2' : '';
 
   $classes = implode(' ', [
     $base,
     $variants[$variant] ?? $variants['primary'],
     $sizes[$size] ?? $sizes['lg'],
+    $shapes[$shape] ?? $shapes['square'],
     $iconGap,
   ]);
 @endphp
