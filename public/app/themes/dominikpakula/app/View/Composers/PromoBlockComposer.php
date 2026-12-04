@@ -105,14 +105,16 @@ class PromoBlockComposer extends Composer
 
         $attrs = $type === 'voucher'
             ? [
-                // Mobile: ~215 px na środku; md: 240 px (węższa kolumna), lg: 320 px przy prawej krawędzi.
-                'class' => 'block h-auto w-[215px] sm:w-[260px] md:w-[240px] lg:w-[320px]',
-                'sizes' => '(min-width: 1024px) 320px, (min-width: 768px) 240px, (min-width: 640px) 260px, 215px',
+                // Szerokość wg karty (container queries w components/promo/voucher):
+                // wąsko 215 px na środku, karta ≥ 640 px — 260, karta ≥ 832 px (desktop 1280+) — 320.
+                'class' => 'block h-auto w-[215px] @xl:w-[260px] @[52rem]:w-[320px]',
+                'sizes' => '(min-width: 1280px) 320px, 260px',
             ]
             : [
-                // Mobile: kadr poziomy na pełną szerokość karty; md+: pionowy pas 270 px.
+                // Wąsko: kadr poziomy na pełną szerokość karty (do ~750 px); szeroko: pionowy
+                // pas 270 × ~440 px, czyli z poziomego zdjęcia potrzeba ~670 px szerokości.
                 'class' => 'absolute inset-0 size-full object-cover object-[50%_30%]',
-                'sizes' => '(min-width: 768px) 450px, 100vw',
+                'sizes' => '(min-width: 768px) 760px, 100vw',
             ];
 
         return \wp_get_attachment_image($imageId, 'large', false, $attrs + [

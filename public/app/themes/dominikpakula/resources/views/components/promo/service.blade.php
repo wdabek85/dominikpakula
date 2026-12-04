@@ -1,32 +1,31 @@
 {{--
   Wstawka: Usługa (Figma „Wstawka sprzedażowa / Usługa”).
-  Mobile: zdjęcie 260 px nad tekstem. md+: zdjęcie jako pionowy pas 270 px po lewej.
+  Układ zależy od szerokości karty (container queries): wąsko zdjęcie 260 px nad tekstem,
+  karta ≥ 672 px — zdjęcie jako pionowy pas 270 px po lewej.
   Lista usług z CPT service (nazwa, cena, link). Przycisk otwiera modal rezerwacji (.booking-trigger).
 --}}
 @props(['promo'])
 
-<aside
-  class="not-prose my-10 lg:my-14 flex flex-col overflow-hidden rounded-[5px] bg-[#f9f9f9] md:flex-row"
-  aria-labelledby="{{ $promo['uid'] }}-title"
->
+<aside class="not-prose @container my-10 lg:my-14" aria-labelledby="{{ $promo['uid'] }}-title">
+<div class="flex flex-col overflow-hidden rounded-[5px] bg-[#f9f9f9] @2xl:flex-row">
   @if ($promo['image'])
-    <div class="relative h-[260px] shrink-0 md:h-auto md:w-[270px]">
+    <div class="relative h-[260px] shrink-0 @2xl:h-auto @2xl:w-[270px]">
       {!! $promo['image'] !!}
     </div>
   @endif
 
-  <div class="flex min-w-0 flex-1 flex-col gap-3 px-5 py-7 md:p-10">
+  <div class="flex min-w-0 flex-1 flex-col gap-3 px-5 py-7 @2xl:p-10">
     <x-promo.eyebrow :label="$promo['eyebrow']" />
 
     <p
       id="{{ $promo['uid'] }}-title"
-      class="font-poppins font-medium text-[22px] leading-[30px] text-[#19121e] md:text-[28px] md:leading-9"
+      class="font-poppins font-medium text-[22px] leading-[30px] text-[#19121e] @2xl:text-[28px] @2xl:leading-9"
     >
       {{ $promo['title'] }}
     </p>
 
     @if ($promo['text'])
-      <p class="font-poppins text-sm leading-[22px] text-[#6b6973] md:text-[15px] md:leading-6">
+      <p class="font-poppins text-sm leading-[22px] text-[#6b6973] @2xl:text-[15px] @2xl:leading-6">
         {{ $promo['text'] }}
       </p>
     @endif
@@ -50,7 +49,7 @@
       </ul>
     @endif
 
-    <div class="flex flex-col items-start gap-2 pt-2 md:flex-row md:items-center md:gap-4">
+    <div class="flex flex-col items-start gap-2 pt-2 @2xl:flex-row @2xl:items-center @2xl:gap-4">
       <x-button
         variant="primary"
         :label="$promo['buttonLabel']"
@@ -61,4 +60,5 @@
       <x-promo.note :lines="$promo['noteLines']" class="text-[#6b6973]" />
     </div>
   </div>
+</div>
 </aside>
