@@ -33,3 +33,4 @@ Przed uruchomieniem na produkcji zrób backup bazy (`wp db export`).
 | 2026-11-16-gdzie-dzialam.php | strona główna: „Gdzie działam” pod blogiem, tekst z `{miasta}`, `areas_links` = Zakupy online (miasta dopisuje composer); `service_city_genitive` na 5 miastach | ✅ | ✅ | ✅ |
 
 > ⚠️ Grup pól ACF nie usuwaj przez `acf_delete_field_group()` ani przez kosz w panelu ACF — przy local JSON ACF kasuje też plik z `acf-json/`. Migracja audytu usuwa tylko wiersze z bazy.
+| 2026-12-04-reklamy.php | biblioteka Reklamy (CPT `promo`): 3 reklamy z Figmy (Voucher, Newsletter, Usługa) + import 2 zdjęć; wstawki w prezentowniku po „do 200/500/800 zł”. Istniejących reklam nie nadpisuje (`force` = nadpisz) | ✅ | | |

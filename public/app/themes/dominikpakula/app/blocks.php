@@ -409,6 +409,15 @@ add_action('acf/init', function () {
             'group' => 'article',
             'render_template' => 'blocks.blog-soft-cta',
         ],
+        [
+            'name' => 'promo',
+            'title' => 'Reklama (z biblioteki)',
+            'description' => 'Wstawka sprzedażowa wybierana z biblioteki Reklamy: voucher, newsletter albo usługa. Treść edytujesz raz, w menu Reklamy — zmienia się we wszystkich wpisach.',
+            'icon' => 'megaphone',
+            'keywords' => ['reklama', 'voucher', 'newsletter', 'usługa', 'wstawka'],
+            'group' => 'article',
+            'render_template' => 'blocks.promo',
+        ],
     ];
 
     foreach ($blocks as $block) {

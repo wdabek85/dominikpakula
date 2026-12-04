@@ -1,0 +1,256 @@
+{
+    "key": "group_promo",
+    "title": "Reklama — treść wstawki",
+    "fields": [
+        {
+            "key": "field_promo_type",
+            "label": "Typ reklamy",
+            "name": "promo_type",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Decyduje o wyglądzie wstawki i o tym, które pola są poniżej.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "voucher": "Voucher (karta z ręką trzymającą voucher)",
+                "newsletter": "Newsletter (formularz zapisu)",
+                "service": "Usługa (zdjęcie + lista usług z cenami)"
+            },
+            "default_value": "voucher",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0,
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_promo_eyebrow",
+            "label": "Nadtytuł",
+            "name": "promo_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Mała linijka wersalikami nad tytułem, np. „Prezent, który nie trafi do szuflady”.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 60,
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_promo_title",
+            "label": "Tytuł",
+            "name": "promo_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Główne hasło wstawki (1–2 linijki).",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 120,
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_promo_text",
+            "label": "Opis",
+            "name": "promo_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "2–3 zdania pod tytułem.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 320,
+            "rows": 3,
+            "new_lines": "",
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_promo_image",
+            "label": "Zdjęcie",
+            "name": "promo_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Voucher: PNG/WebP z przezroczystym tłem, ręka z voucherem (wyrównana do dołu karty). Usługa: zdjęcie — na desktopie kadr pionowy po lewej, na telefonie poziomy nad tekstem.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_promo_type",
+                        "operator": "==",
+                        "value": "voucher"
+                    }
+                ],
+                [
+                    {
+                        "field": "field_promo_type",
+                        "operator": "==",
+                        "value": "service"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg, jpeg, png, webp",
+            "preview_size": "medium",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_promo_services",
+            "label": "Usługi",
+            "name": "promo_services",
+            "aria-label": "",
+            "type": "relationship",
+            "instructions": "Usługi na liście (nazwa + cena z pola ceny usługi + link do jej podstrony). Najlepiej 1–3.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_promo_type",
+                        "operator": "==",
+                        "value": "service"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "service"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "filters": [
+                "search"
+            ],
+            "return_format": "id",
+            "min": "",
+            "max": 4,
+            "elements": "",
+            "bidirectional": 0,
+            "bidirectional_target": [],
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_promo_button_label",
+            "label": "Tekst przycisku",
+            "name": "promo_button_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Voucher: otwiera okno zamówienia vouchera. Usługa: otwiera rezerwację rozmowy. Newsletter: wysyła formularz. Puste = tekst domyślny.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 40,
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_promo_note",
+            "label": "Dopisek przy przycisku",
+            "name": "promo_note",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Drobny tekst obok przycisku, np. terminy wysyłki vouchera. Każda linijka = nowa linia.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_promo_type",
+                        "operator": "==",
+                        "value": "voucher"
+                    }
+                ],
+                [
+                    {
+                        "field": "field_promo_type",
+                        "operator": "==",
+                        "value": "service"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 160,
+            "rows": 2,
+            "new_lines": "",
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "promo"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Pola CPT Reklamy (promo) — wstawki wybierane blokiem „Reklama”.",
+    "show_in_rest": 0,
+    "modified": 1796402029
+}
