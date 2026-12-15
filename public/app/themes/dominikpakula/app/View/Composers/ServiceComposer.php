@@ -2,6 +2,7 @@
 
 namespace App\View\Composers;
 
+use App\Services\ServiceCatalog;
 use Roots\Acorn\View\Composer;
 
 class ServiceComposer extends Composer
@@ -19,7 +20,8 @@ class ServiceComposer extends Composer
         $sidebarTitle = \get_field('service_sidebar_title') ?: get_the_title();
         $sidebarDescription = \get_field('service_sidebar_description') ?: '';
         $price = \get_field('service_price') ?: '';
-        $tags = \get_field('service_tags') ?: [];
+        $breadcrumbParent = $this->breadcrumbParent();
+        $b2b = ServiceCatalog::isB2b((int) get_the_ID());
 
         // Overlay nad zdjęciem usługi (ikona + tekst) — pola ACF z fallbackiem.
         $heroIconRaw = \get_field('service_hero_icon');
@@ -33,16 +35,36 @@ class ServiceComposer extends Composer
             'sidebarTitle' => $sidebarTitle,
             'sidebarDescription' => $sidebarDescription,
             'price' => $price,
-            'tags' => $tags,
+            // „Wycena indywidualna” zamiast kwoty — mniejsza czcionka, bez etykiety „cena usługi”
+            'priceIsText' => $price !== '' && ! preg_match('/\d/', $price),
+            'b2b' => $b2b,
+            'ctaLabel' => trim((string) \get_field('service_cta_label')),
+            'ctaNote' => trim((string) \get_field('service_cta_note')),
+            'perk' => trim((string) \get_field('service_perk')),
+            'topics' => $this->topics(),
             'heroIcon' => $heroIcon,
             'heroIconAlt' => $heroIconAlt,
             'heroCaption' => $heroCaption,
             'includedHeading' => \get_field('service_included_heading') ?: 'W cenie znajdziesz',
-            'includedItems' => $this->includedItems(),
+            'includedItems' => $this->includedItems($b2b),
             'sidebarTestimonial' => $this->sidebarTestimonial(),
-            'relatedServices' => $this->relatedServices(),
-            'breadcrumbParent' => $this->breadcrumbParent(),
+            // Usługi główne mają pełną listę „Inne usługi” pod treścią (sections/service/related),
+            // więc skrót w sidebarze zostaje tylko na podstronach miast.
+            'relatedServices' => $breadcrumbParent ? $this->relatedServices() : [],
+            'breadcrumbParent' => $breadcrumbParent,
         ];
+    }
+
+    /**
+     * Powiązane tematy bloga — pole tekstowe, jeden temat w wierszu.
+     *
+     * @return string[]
+     */
+    protected function topics(): array
+    {
+        $lines = preg_split('/\R/u', (string) \get_field('service_topics')) ?: [];
+
+        return array_values(array_filter(array_map('trim', $lines)));
     }
 
     /**
@@ -125,8 +147,8 @@ class ServiceComposer extends Composer
     }
 
     // ACF repeater `service_included_items` (z polem `service_included_item`)
-    // z fallbackiem hardcoded dla usług bez wpisanych pozycji.
-    protected function includedItems(): array
+    // z fallbackiem hardcoded dla usług bez wpisanych pozycji (poza usługami dla firm).
+    protected function includedItems(bool $b2b): array
     {
         $rows = \get_field('service_included_items') ?: [];
 
@@ -141,6 +163,10 @@ class ServiceComposer extends Composer
             if ($items) {
                 return $items;
             }
+        }
+
+        if ($b2b) {
+            return [];
         }
 
         // Defaults dla usługi stylistycznej.

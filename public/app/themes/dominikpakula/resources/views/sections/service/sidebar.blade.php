@@ -50,7 +50,7 @@
           <svg class="size-3 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
-          <span class="font-metro text-[10px] text-black underline">{{ $serviceTexts['guarantee'] }}</span>
+          <span class="font-metro text-[10px] text-black underline">{{ $perk ?: $serviceTexts['guarantee'] }}</span>
         </div>
         <div class="flex items-center gap-1">
           <x-icons.phone class="size-3 text-black" />
@@ -61,18 +61,24 @@
       {{-- Cena (ACF) + CTA (hardcode) --}}
       <div class="flex gap-6 items-start lg:flex-col lg:gap-3 xl:flex-row xl:gap-6">
         <div class="flex flex-col gap-1 shrink-0">
-          <span class="font-sans text-[10px] text-black leading-normal">cena usługi</span>
-          <span class="font-poppins text-[32px] leading-none text-primary">
-            {{ $price }}
-          </span>
+          @if ($priceIsText)
+            <span class="font-poppins text-xl leading-[26px] text-primary w-min">
+              {{ $price }}
+            </span>
+          @else
+            <span class="font-sans text-[10px] text-black leading-normal">cena usługi</span>
+            <span class="font-poppins text-[32px] leading-none text-primary">
+              {{ $price }}
+            </span>
+          @endif
         </div>
 
         <div class="flex flex-col gap-2 flex-1 lg:w-full xl:w-auto">
           <button
-            class="booking-trigger bg-primary flex items-center justify-between rounded-sm px-4 py-2 text-white font-poppins text-sm leading-none hover:opacity-90 transition-opacity cursor-pointer w-full"
+            class="booking-trigger bg-primary flex items-center justify-between rounded-sm px-4 py-2 text-white font-poppins text-sm leading-none hover:opacity-90 transition-opacity cursor-pointer w-full text-left"
             data-service="{{ $sidebarTitle }}"
           >
-            <span>{{ $serviceTexts['booking'] }}</span>
+            <span>{{ $ctaLabel ?: $serviceTexts['booking'] }}</span>
             <x-icons.arrow-right class="size-4" />
           </button>
 
@@ -81,7 +87,7 @@
               <circle cx="12" cy="12" r="10" />
               <path d="M12 8h.01M11 12h1v4h1" />
             </svg>
-            <span class="font-sans text-[10px] text-black leading-normal">{{ $serviceTexts['price_note'] }}</span>
+            <span class="font-sans text-[10px] text-black leading-normal">{{ $ctaNote ?: $serviceTexts['price_note'] }}</span>
           </div>
         </div>
       </div>
@@ -109,14 +115,16 @@
     </div>
   @endif
 
-  {{-- Linki (hardcode) --}}
+  {{-- Linki (hardcode); usługa dla firm — bez vouchera --}}
   <div class="flex items-center justify-between">
+    @unless ($b2b)
     <a href="{{ home_url('/voucher/') }}" class="flex items-center gap-0.5 text-[#655098] text-[10px] underline font-sans">
       <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
       </svg>
       Kup dla kogoś
     </a>
+    @endunless
 
     <a href="{{ home_url('/regulamin/') }}" class="flex items-center gap-0.5 text-[#655098] text-[10px] underline font-sans">
       <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -188,13 +196,13 @@
   @endif
 
   {{-- Tagi (ACF) --}}
-  @if ($tags)
+  @if ($topics)
     <div class="flex flex-col gap-2">
       <p class="font-metro text-sm leading-none text-black">Powiązane Tematy Bloga:</p>
       <div class="flex flex-wrap gap-1">
-        @foreach ($tags as $tag)
+        @foreach ($topics as $topic)
           <span class="bg-primary text-white font-poppins text-xs leading-none rounded-sm px-2 py-1">
-            {{ is_array($tag) ? ($tag['label'] ?? '') : $tag }}
+            {{ $topic }}
           </span>
         @endforeach
       </div>

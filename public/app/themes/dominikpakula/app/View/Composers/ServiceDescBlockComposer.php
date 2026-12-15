@@ -2,6 +2,7 @@
 
 namespace App\View\Composers;
 
+use App\Schema\ServiceNode;
 use Roots\Acorn\View\Composer;
 
 class ServiceDescBlockComposer extends Composer
@@ -15,7 +16,17 @@ class ServiceDescBlockComposer extends Composer
 
     public function with(): array
     {
+        $bannerTitle = trim((string) \get_field('desc_banner_title'));
+
         return [
+            // null = domyślny baner voucherowy
+            'banner' => $bannerTitle === '' ? null : [
+                'title' => $bannerTitle,
+                'text' => trim((string) \get_field('desc_banner_text')),
+                'note' => trim((string) \get_field('desc_banner_note')),
+                // Ta sama nazwa usługi, którą przycisk w sidebarze przekazuje do okna rezerwacji
+                'service' => ServiceNode::name((int) \get_the_ID()),
+            ],
             'label' => \get_field('desc_label') ?: 'Dla kogo',
             'heading' => \get_field('desc_heading') ?: 'Czy ta usługa jest dla Ciebie?',
             'sections' => [

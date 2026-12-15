@@ -26,7 +26,7 @@
         <x-icons.hanger class="size-32 text-white drop-shadow-lg" />
       @endif
       @if ($heroCaption)
-        <p class="font-poppins text-base lg:text-lg font-semibold text-white max-w-md leading-snug">
+        <p class="font-poppins text-base lg:text-lg font-normal text-white max-w-md leading-snug">
           {!! nl2br(e($heroCaption)) !!}
         </p>
       @endif
