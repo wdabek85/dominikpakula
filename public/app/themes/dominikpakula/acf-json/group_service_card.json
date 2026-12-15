@@ -71,7 +71,7 @@
             "name": "service_card_description",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Karty na stronie Oferta i Voucher (wariant „szczegółowy”). Puste = krótki opis.",
+            "instructions": "Karty na stronie Oferta (wariant „szczegółowy”). Puste = krótki opis.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -83,6 +83,26 @@
             "maxlength": "",
             "allow_in_bindings": 0,
             "rows": 5,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_service_card_voucher_text",
+            "label": "Opis na stronie Voucher",
+            "name": "service_card_voucher_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Około 2 zdania. Karty w ofercie na stronie Voucher. Puste = krótki opis.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
             "placeholder": "",
             "new_lines": ""
         },
@@ -131,5 +151,5 @@
     "active": true,
     "description": "Cena: pole „Cena” w grupie „Usługa”. Kolejność na listach: Atrybuty strony → Kolejność.",
     "show_in_rest": 0,
-    "modified": 1790000024
+    "modified": 1797332727
 }

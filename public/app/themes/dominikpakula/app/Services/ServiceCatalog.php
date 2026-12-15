@@ -163,6 +163,7 @@ class ServiceCatalog
             'problem' => trim((string) \get_field('service_card_problem', $id)),
             'excerpt' => $excerpt,
             'description' => trim((string) \get_field('service_card_description', $id)) ?: $excerpt,
+            'voucherText' => trim((string) \get_field('service_card_voucher_text', $id)) ?: $excerpt,
             'icon' => is_array($icon) && ! empty($icon['url']) ? $icon : null,
             'price' => trim((string) \get_field('service_price', $id)),
             'url' => \get_permalink($id),

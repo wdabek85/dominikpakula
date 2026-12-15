@@ -2243,3 +2243,16 @@ Decyzje usera: stopka = drugi rząd; „Zobacz też” = koniec treści; Article
 - **Wdrożenie treści:** migracja `migrations/2026-12-15-szkolenia-dla-firm.php` (zdjęcia w `migrations/assets/`, ikony i strony szukane po nazwie).
 - Kopia lokalnej bazy sprzed zmian: `sql/backup/przed-szkolenia-2026-12-15.sql`.
 - Zmiany wydajności z 2026-12-02 nadal niezacommitowane — nie mieszać z tym commitem.
+
+## Sesja 2026-12-15 (2) — nowa strona Voucher — LOKALNIE, niezacommitowane
+
+Figma: strona „Voucher — aktualna strona” (`1096:1523`), ramki docelowe `1097:830` (desktop) i `1097:1245` (mobile). Warianty obok (O1–O7, P1–P3, H1–H3, C1) to odrzucone wersje.
+
+- **Układ:** `voucher-hero` → `voucher-reasons` → `offer` (wariant `voucher`) → `process` → `video` → `testimonials` → `service-faq` → `voucher-cta`. Na mobile ta sama kolejność co na desktopie (w Figmie mobile „O mnie” jest przed Procesem).
+- **Nowe bloki:** `voucher-hero` (ma przełącznik **Tryb świąteczny**: śnieżynki + czapka, włączany ręcznie), `voucher-reasons` (4 kafle), `voucher-cta`.
+- **Nowe pola:** `service_card_voucher_text` (Karta usługi), `process_voucher_button`, `faq_large_heading`, wariant `voucher` w `offer_card_variant`.
+- **Komponenty:** `x-voucher.button` (otwiera okno; `service` = ID → okno startuje od kroku 2), `x-voucher.service-card`, `x-voucher.tile`, `x-voucher.snow`, ikony `check-circle`, `snowflake`, `santa-hat`; `x-eyebrow` ma `compact`.
+- **Decyzje:** faktur nie wystawiamy — FAQ mówi to wprost, formularz bez zmian.
+- **Treść:** migracja `migrations/2026-12-15-voucher.php`. Kopia lokalnej bazy: `sql/backup/przed-voucher-2026-12-15.sql`.
+- **Otwarte:** FAQ szkoleń (prod) mówi „Tak, do szkolenia wystawiam fakturę VAT”; brak ID filmu YouTube, więc nie ma „Obejrzyj Wideo”.
+- **Przy okazji:** opinia Evgeniego z polskimi znakami (migracja); etykieta bloku Proces mniejsza na telefonie (`compact`), bo na stronie głównej wychodziła poza ekran.

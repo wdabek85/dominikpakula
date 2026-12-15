@@ -1,3 +1,6 @@
+@if ($cardVariant === 'voucher')
+  @include('blocks.offer.voucher')
+@else
 <x-section>
 
   {{-- Nagłówek: etykieta + linia + heading --}}
@@ -45,3 +48,4 @@
   @endif
 
 </x-section>
+@endif

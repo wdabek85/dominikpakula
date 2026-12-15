@@ -24,15 +24,23 @@ export default function voucher() {
   const backBtn = document.getElementById('voucher-back');
 
   // --- Open / Close ---
-  function open() {
-    selectedService = null;
-    selectedPrice = null;
-    goToStep(1);
+  // serviceId — usługa wybrana już na karcie (data-voucher-service): pomijamy krok 1.
+  function open(serviceId) {
+    const preset = serviceId
+      ? services.find((s) => String(s.id) === String(serviceId) && s.voucher !== false)
+      : null;
+
+    selectedService = preset?.title || null;
+    selectedPrice = preset?.price || null;
+    goToStep(preset ? 2 : 1);
     modal.classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
     a11y.activate();
 
     pushEvent('voucher_start');
+    if (preset) {
+      pushEvent('voucher_service_selected', { service: selectedService, price: selectedPrice });
+    }
   }
 
   function close() {
@@ -45,7 +53,7 @@ export default function voucher() {
     const trigger = e.target.closest('.voucher-trigger');
     if (trigger) {
       e.preventDefault();
-      open();
+      open(trigger.dataset.voucherService);
     }
   });
 

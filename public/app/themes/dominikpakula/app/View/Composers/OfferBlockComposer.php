@@ -44,9 +44,14 @@ class OfferBlockComposer extends Composer
         };
 
         return array_map(fn (array $service) => [
+            'id' => $service['id'],
             'title' => $service['title'],
             'icon' => $service['icon'],
-            'description' => $variant === 'detailed' ? $service['description'] : $service['excerpt'],
+            'description' => match ($variant) {
+                'detailed' => $service['description'],
+                'voucher' => $service['voucherText'],
+                default => $service['excerpt'],
+            },
             'price' => $service['price'],
             'linkText' => $variant === 'detailed' ? 'Dowiedz się więcej' : 'Sprawdź szczegóły',
             'linkUrl' => $service['url'],
@@ -62,6 +67,7 @@ class OfferBlockComposer extends Composer
 
         foreach (\get_field('offer_cards') ?: [] as $card) {
             $cards[] = [
+                'id' => null,
                 'title' => $card['offer_card_title'] ?? '',
                 'icon' => $card['offer_card_icon'] ?? null,
                 'description' => $card['offer_card_description'] ?? '',

@@ -29,6 +29,8 @@ class ServiceFaqBlockComposer extends Composer
             'label' => $label,
             'description' => $description,
             'items' => $items,
+            // Duży nagłówek zamiast etykiety; pierwsze pytanie od razu otwarte
+            'largeHeading' => (bool) \get_field('faq_large_heading'),
             'ctaHeading' => trim((string) \get_field('faq_cta_heading')),
             'ctaText' => trim((string) \get_field('faq_cta_text')),
             'ctaButton' => trim((string) \get_field('faq_cta_button')) ?: 'Skontaktuj się ze mną',

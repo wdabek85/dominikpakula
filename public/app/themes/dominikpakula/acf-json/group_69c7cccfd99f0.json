@@ -333,7 +333,8 @@
             },
             "choices": {
                 "compact": "compact",
-                "detailed": "detailed"
+                "detailed": "detailed",
+                "voucher": "voucher (strona Voucher, przycisk „Kup voucher”)"
             },
             "default_value": "",
             "return_format": "value",
@@ -363,5 +364,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797323235
+    "modified": 1797332727
 }

@@ -175,6 +175,26 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_process_voucher_button",
+            "label": "Przycisk vouchera pod krokami",
+            "name": "process_voucher_button",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Tekst przycisku otwierającego okno vouchera. Puste = bez przycisku.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -196,5 +216,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1774702936
+    "modified": 1797332727
 }

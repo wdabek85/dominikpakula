@@ -4,7 +4,7 @@
   <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
     <div class="flex flex-col gap-2 shrink-0">
       @if ($label)
-        <x-eyebrow :label="$label" variant="large" :line="false" />
+        <x-eyebrow :label="$label" variant="large" :line="false" compact />
       @endif
 
       @if ($title)
@@ -30,11 +30,17 @@
               'number' => $step['number'],
               'title' => $step['title'],
               'description' => $step['description'],
+              'class' => $voucherButton ? 'lg:min-h-[286px] lg:justify-between' : '',
             ])
           </div>
         </div>
       @endforeach
     </div>
+  @endif
+
+  {{-- Przycisk otwierający okno vouchera --}}
+  @if ($voucherButton)
+    <x-voucher.button :label="$voucherButton" />
   @endif
 
   {{-- Footer text --}}
