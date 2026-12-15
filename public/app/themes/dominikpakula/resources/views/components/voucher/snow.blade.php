@@ -18,7 +18,7 @@
   ];
 @endphp
 
-<div class="absolute inset-0 pointer-events-none text-[#19121e]" aria-hidden="true">
+<div class="absolute inset-x-0 bottom-0 top-14 lg:top-[68px] pointer-events-none text-[#19121e]" aria-hidden="true">
   @foreach ($desktop as $position)
     <x-icons.snowflake class="absolute hidden lg:block {{ $position }}" />
   @endforeach

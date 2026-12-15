@@ -1,4 +1,5 @@
-<section class="relative bg-linear-to-b from-[#f1f1f1] via-[#f1f1f1] via-[45%] to-white overflow-hidden">
+{{-- Górny padding = wysokość przezroczystego nagłówka, który leży na tle hero --}}
+<section class="relative pt-14 lg:pt-[68px] bg-linear-to-b from-[#f1f1f1] via-[#f1f1f1] via-[45%] to-white overflow-hidden">
   @if ($festive)
     <x-voucher.snow />
   @endif
