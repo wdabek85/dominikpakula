@@ -28,9 +28,25 @@ class NavigationComposer extends Composer
             'footerMenu' => $this->menuForLocation('footer_navigation'),
             'footerInfoMenu' => $this->menuForLocation('footer_info_navigation'),
             'footerCities' => $this->cityLinks(),
+            'headerTransparent' => $this->startsWithVoucherHero(),
             'primaryMenuItems' => $primaryItems,
             'primaryLastItemId' => $this->lastTopLevelId($primaryItems),
         ];
+    }
+
+    /**
+     * Przezroczysty nagłówek leży na tle hero — tylko gdy stronę otwiera blok,
+     * który ma na niego zostawione miejsce (voucher-hero).
+     */
+    protected function startsWithVoucherHero(): bool
+    {
+        if (! is_page()) {
+            return false;
+        }
+
+        $content = (string) get_post_field('post_content', get_queried_object_id());
+
+        return str_starts_with(ltrim($content), '<!-- wp:acf/voucher-hero ');
     }
 
     /**

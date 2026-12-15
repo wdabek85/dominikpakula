@@ -2244,7 +2244,7 @@ Decyzje usera: stopka = drugi rząd; „Zobacz też” = koniec treści; Article
 - Kopia lokalnej bazy sprzed zmian: `sql/backup/przed-szkolenia-2026-12-15.sql`.
 - Zmiany wydajności z 2026-12-02 nadal niezacommitowane — nie mieszać z tym commitem.
 
-## Sesja 2026-12-15 (2) — nowa strona Voucher — LOKALNIE, niezacommitowane
+## Sesja 2026-12-15 (2) — nowa strona Voucher — WDROŻONE na staging + prod (merge 42ac978)
 
 Figma: strona „Voucher — aktualna strona” (`1096:1523`), ramki docelowe `1097:830` (desktop) i `1097:1245` (mobile). Warianty obok (O1–O7, P1–P3, H1–H3, C1) to odrzucone wersje.
 
@@ -2252,7 +2252,8 @@ Figma: strona „Voucher — aktualna strona” (`1096:1523`), ramki docelowe `1
 - **Nowe bloki:** `voucher-hero` (ma przełącznik **Tryb świąteczny**: śnieżynki + czapka, włączany ręcznie), `voucher-reasons` (4 kafle), `voucher-cta`.
 - **Nowe pola:** `service_card_voucher_text` (Karta usługi), `process_voucher_button`, `faq_large_heading`, wariant `voucher` w `offer_card_variant`.
 - **Komponenty:** `x-voucher.button` (otwiera okno; `service` = ID → okno startuje od kroku 2), `x-voucher.service-card`, `x-voucher.tile`, `x-voucher.snow`, ikony `check-circle`, `snowflake`, `santa-hat`; `x-eyebrow` ma `compact`.
+- **Nawigacja:** przezroczysta na tle hero, gdy stronę otwiera blok `voucher-hero` (`headerTransparent` w `NavigationComposer`); hero ma górny padding równy wysokości nagłówka (56 / 68 px).
 - **Decyzje:** faktur nie wystawiamy — FAQ mówi to wprost, formularz bez zmian.
-- **Treść:** migracja `migrations/2026-12-15-voucher.php`. Kopia lokalnej bazy: `sql/backup/przed-voucher-2026-12-15.sql`.
+- **Treść:** migracja `migrations/2026-12-15-voucher.php`. Kopia bazy prod sprzed zmiany (na serwerze): `sql/backup/przed-voucher-20261215-121633.sql`.
 - **Otwarte:** FAQ szkoleń (prod) mówi „Tak, do szkolenia wystawiam fakturę VAT”; brak ID filmu YouTube, więc nie ma „Obejrzyj Wideo”.
 - **Przy okazji:** opinia Evgeniego z polskimi znakami (migracja); etykieta bloku Proces mniejsza na telefonie (`compact`), bo na stronie głównej wychodziła poza ekran.
