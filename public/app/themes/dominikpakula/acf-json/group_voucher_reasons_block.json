@@ -1,0 +1,218 @@
+{
+    "key": "group_voucher_reasons_block",
+    "title": "Voucher — dlaczego warto (kafle)",
+    "fields": [
+        {
+            "key": "field_voucher_reasons_title",
+            "label": "Nagłówek",
+            "name": "voucher_reasons_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_voucher_reasons_description",
+            "label": "Opis",
+            "name": "voucher_reasons_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_voucher_reasons_tiles",
+            "label": "Kafle",
+            "name": "voucher_reasons_tiles",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Układ na komputerze: szeroki, wąski, wąski, szeroki. Styl jasny pasuje do szerokiego kafla.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "min": 0,
+            "max": 4,
+            "collapsed": "field_voucher_reasons_tile_title",
+            "button_label": "Dodaj kafel",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_voucher_reasons_tile_style",
+                    "label": "Styl",
+                    "name": "voucher_reasons_tile_style",
+                    "aria-label": "",
+                    "type": "button_group",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "photo": "Zdjęcie w tle",
+                        "dark": "Ciemny z liczbą",
+                        "light": "Jasny ze zdjęciem obok"
+                    },
+                    "default_value": "photo",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "layout": "horizontal",
+                    "parent_repeater": "field_voucher_reasons_tiles"
+                },
+                {
+                    "key": "field_voucher_reasons_tile_number",
+                    "label": "Duży napis",
+                    "name": "voucher_reasons_tile_number",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Np. „30 dni”.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_voucher_reasons_tile_style",
+                                "operator": "==",
+                                "value": "dark"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_voucher_reasons_tiles"
+                },
+                {
+                    "key": "field_voucher_reasons_tile_title",
+                    "label": "Tytuł",
+                    "name": "voucher_reasons_tile_title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_voucher_reasons_tiles"
+                },
+                {
+                    "key": "field_voucher_reasons_tile_text",
+                    "label": "Tekst",
+                    "name": "voucher_reasons_tile_text",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_voucher_reasons_tiles"
+                },
+                {
+                    "key": "field_voucher_reasons_tile_image",
+                    "label": "Zdjęcie",
+                    "name": "voucher_reasons_tile_image",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_voucher_reasons_tile_style",
+                                "operator": "==",
+                                "value": "photo"
+                            }
+                        ],
+                        [
+                            {
+                                "field": "field_voucher_reasons_tile_style",
+                                "operator": "==",
+                                "value": "light"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "id",
+                    "library": "all",
+                    "preview_size": "medium",
+                    "parent_repeater": "field_voucher_reasons_tiles"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/voucher-reasons"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797332727
+}

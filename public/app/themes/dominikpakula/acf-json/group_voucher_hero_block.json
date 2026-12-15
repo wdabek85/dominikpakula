@@ -1,0 +1,230 @@
+{
+    "key": "group_voucher_hero_block",
+    "title": "Voucher — hero",
+    "fields": [
+        {
+            "key": "field_voucher_hero_festive",
+            "label": "Tryb świąteczny",
+            "name": "voucher_hero_festive",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Włączony = śnieżynki w tle i czapka Mikołaja na przycisku. Pamiętaj wyłączyć po świętach.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_voucher_hero_badges",
+            "label": "Plakietki nad nagłówkiem",
+            "name": "voucher_hero_badges",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "min": 0,
+            "max": 3,
+            "collapsed": "",
+            "button_label": "Dodaj plakietkę",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_voucher_hero_badge_text",
+                    "label": "Tekst",
+                    "name": "voucher_hero_badge_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_voucher_hero_badges"
+                },
+                {
+                    "key": "field_voucher_hero_badge_short",
+                    "label": "Krótsza wersja na telefon",
+                    "name": "voucher_hero_badge_short",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Puste = ten sam tekst.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_voucher_hero_badges"
+                }
+            ]
+        },
+        {
+            "key": "field_voucher_hero_title",
+            "label": "Nagłówek (H1)",
+            "name": "voucher_hero_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_voucher_hero_text",
+            "label": "Opis",
+            "name": "voucher_hero_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Pogrubienie: <strong>tekst</strong>",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_voucher_hero_button_text",
+            "label": "Tekst przycisku",
+            "name": "voucher_hero_button_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Przycisk otwiera okno zamówienia vouchera.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_voucher_hero_note",
+            "label": "Dopisek pod przyciskiem",
+            "name": "voucher_hero_note",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_voucher_hero_social_title",
+            "label": "Pasek na dole — tekst",
+            "name": "voucher_hero_social_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_voucher_hero_social_quote",
+            "label": "Pasek na dole — cytat klienta",
+            "name": "voucher_hero_social_quote",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/voucher-hero"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797332727
+}
