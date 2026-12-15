@@ -2252,6 +2252,7 @@ Figma: strona „Voucher — aktualna strona” (`1096:1523`), ramki docelowe `1
 - **Nowe bloki:** `voucher-hero` (ma przełącznik **Tryb świąteczny**: śnieżynki + czapka, włączany ręcznie), `voucher-reasons` (4 kafle), `voucher-cta`.
 - **Nowe pola:** `service_card_voucher_text` (Karta usługi), `process_voucher_button`, `faq_large_heading`, wariant `voucher` w `offer_card_variant`.
 - **Komponenty:** `x-voucher.button` (otwiera okno; `service` = ID → okno startuje od kroku 2), `x-voucher.service-card`, `x-voucher.tile`, `x-voucher.snow`, ikony `check-circle`, `snowflake`, `santa-hat`; `x-eyebrow` ma `compact`.
+- **Nawigacja:** przezroczysta na tle hero, gdy stronę otwiera blok `voucher-hero` (`headerTransparent` w `NavigationComposer`); hero ma górny padding równy wysokości nagłówka (56 / 68 px).
 - **Decyzje:** faktur nie wystawiamy — FAQ mówi to wprost, formularz bez zmian.
 - **Treść:** migracja `migrations/2026-12-15-voucher.php`. Kopia bazy prod sprzed zmiany (na serwerze): `sql/backup/przed-voucher-20261215-121633.sql`.
 - **Otwarte:** FAQ szkoleń (prod) mówi „Tak, do szkolenia wystawiam fakturę VAT”; brak ID filmu YouTube, więc nie ma „Obejrzyj Wideo”.
