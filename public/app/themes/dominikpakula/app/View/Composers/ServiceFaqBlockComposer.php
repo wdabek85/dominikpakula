@@ -29,6 +29,9 @@ class ServiceFaqBlockComposer extends Composer
             'label' => $label,
             'description' => $description,
             'items' => $items,
+            'ctaHeading' => trim((string) \get_field('faq_cta_heading')),
+            'ctaText' => trim((string) \get_field('faq_cta_text')),
+            'ctaButton' => trim((string) \get_field('faq_cta_button')) ?: 'Skontaktuj się ze mną',
             // Poza podstroną usługi (np. /konsultacje/) blok renderuje własny kontener sekcji.
             'standalone' => ! \is_singular('service'),
         ];

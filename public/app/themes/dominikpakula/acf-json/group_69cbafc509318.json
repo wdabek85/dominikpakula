@@ -307,6 +307,69 @@
                     "parent_repeater": "field_6a0e7ee2b1487"
                 }
             ]
+        },
+        {
+            "key": "field_desc_banner_title",
+            "label": "Baner: tytuł",
+            "name": "desc_banner_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Puste = baner voucherowy. Wypełnione = baner otwierający okno rezerwacji rozmowy.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Bezpłatna konsultacja",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_desc_banner_text",
+            "label": "Baner: treść",
+            "name": "desc_banner_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_desc_banner_note",
+            "label": "Baner: wyróżniony dopisek",
+            "name": "desc_banner_note",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
         }
     ],
     "location": [
@@ -328,5 +391,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1779335954
+    "modified": 1797323235
 }

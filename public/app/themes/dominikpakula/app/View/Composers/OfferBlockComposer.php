@@ -37,7 +37,11 @@ class OfferBlockComposer extends Composer
             return $this->manualCards();
         }
 
-        $ids = $source === 'pick' ? (\get_field('offer_services') ?: []) : ServiceCatalog::topLevelIds();
+        $ids = match ($source) {
+            'pick' => \get_field('offer_services') ?: [],
+            'voucher' => ServiceCatalog::voucherIds(),
+            default => ServiceCatalog::topLevelIds(),
+        };
 
         return array_map(fn (array $service) => [
             'title' => $service['title'],

@@ -50,7 +50,7 @@
             "name": "offer_source",
             "aria-label": "",
             "type": "button_group",
-            "instructions": "„Wszystkie” i „Wybrane” biorą nazwę, opis, ikonę, cenę i link z CPT Usługi (zakładka „Karta usługi”). „Ręcznie” = stare karty wpisane w bloku.",
+            "instructions": "„Wszystkie” i „Wybrane” biorą nazwę, opis, ikonę, cenę i link z CPT Usługi (zakładka „Karta usługi”). „Ręcznie” = stare karty wpisane w bloku. „Wszystkie z voucherem” pomija usługi dla firm.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -61,6 +61,7 @@
             "choices": {
                 "manual": "Ręcznie (stare karty)",
                 "all": "Wszystkie usługi",
+                "voucher": "Wszystkie z voucherem",
                 "pick": "Wybrane usługi"
             },
             "default_value": "manual",
@@ -362,5 +363,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1790000020
+    "modified": 1797323235
 }

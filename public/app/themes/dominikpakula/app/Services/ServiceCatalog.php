@@ -30,6 +30,24 @@ class ServiceCatalog
     }
 
     /**
+     * Usługa dla firm: wycena indywidualna, bez możliwości zakupu vouchera.
+     */
+    public static function isB2b(int $id): bool
+    {
+        return (bool) \get_field('service_b2b', $id);
+    }
+
+    /**
+     * Usługi główne, na które można kupić voucher (bez usług dla firm).
+     *
+     * @return int[]
+     */
+    public static function voucherIds(): array
+    {
+        return array_values(array_filter(self::topLevelIds(), fn (int $id) => ! self::isB2b($id)));
+    }
+
+    /**
      * Opublikowane podstrony usługi (np. miasta).
      *
      * @return int[]

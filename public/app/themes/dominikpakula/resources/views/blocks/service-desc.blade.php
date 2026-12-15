@@ -60,9 +60,18 @@
 
   </section>
 
-  {{-- Banner prezentowy — POZA szarym tłem, pod sekcją --}}
+  {{-- Banner (prezentowy albo konsultacja) — POZA szarym tłem, pod sekcją --}}
   <div class="mt-4">
-    <x-gift-banner />
+    @if ($banner)
+      <x-cta-banner
+        class="booking-trigger"
+        :title="$banner['title']"
+        :text="$banner['text']"
+        :data-service="$banner['service']"
+      >{{ $banner['note'] }}</x-cta-banner>
+    @else
+      <x-gift-banner />
+    @endif
   </div>
 
 </div>

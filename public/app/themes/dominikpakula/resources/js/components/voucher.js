@@ -105,7 +105,7 @@ export default function voucher() {
     const list = document.getElementById('voucher-services-list');
     list.innerHTML = '';
 
-    services.forEach((s) => {
+    services.filter((s) => s.voucher !== false).forEach((s) => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'w-full text-left border border-gray-200 rounded-sm p-4 hover:border-primary hover:bg-primary/5 transition-colors flex items-center justify-between gap-4 cursor-pointer';
