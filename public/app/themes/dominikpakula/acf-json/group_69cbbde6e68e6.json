@@ -45,6 +45,26 @@
             "append": ""
         },
         {
+            "key": "field_faq_large_heading",
+            "label": "Duży nagłówek sekcji",
+            "name": "faq_large_heading",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Zamiast etykiety w ramce: zwykły nagłówek sekcji, pierwsze pytanie otwarte.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_69cbbe0fd0056",
             "label": "FAQ Elementy",
             "name": "faq_items",
@@ -195,5 +215,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1797324018
+    "modified": 1797332727
 }

@@ -28,6 +28,7 @@ class ProcessBlockComposer extends Composer
             'title' => \get_field('process_title') ?: '',
             'description' => wp_kses_post(\get_field('process_description') ?: ''),
             'steps' => $steps,
+            'voucherButton' => trim((string) \get_field('process_voucher_button')),
             'footer' => wp_kses_post(\get_field('process_footer') ?: ''),
         ];
     }
