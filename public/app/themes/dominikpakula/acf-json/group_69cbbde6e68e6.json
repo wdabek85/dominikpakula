@@ -111,6 +111,69 @@
                     "parent_repeater": "field_69cbbe0fd0056"
                 }
             ]
+        },
+        {
+            "key": "field_faq_cta_heading",
+            "label": "CTA pod FAQ: nagłówek",
+            "name": "faq_cta_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Puste = bez CTA.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Masz więcej pytań?",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_faq_cta_text",
+            "label": "CTA pod FAQ: tekst",
+            "name": "faq_cta_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_faq_cta_button",
+            "label": "CTA pod FAQ: przycisk",
+            "name": "faq_cta_button",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Prowadzi do strony Kontakt.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Skontaktuj się ze mną",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
         }
     ],
     "location": [
@@ -132,5 +195,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1774960179
+    "modified": 1797324018
 }

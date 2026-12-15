@@ -6,6 +6,8 @@
 
 namespace App\Booking;
 
+use App\Services\ServiceCatalog;
+
 add_action('init', function () {
     register_post_type('booking', [
         'labels' => [
@@ -64,6 +66,8 @@ function get_booking_services(): array
             // Krótki opis z „Karta usługi” (CPT nie ma zajawki WP)
             'excerpt' => trim((string) \get_field('service_card_excerpt', $post->ID)),
             'price' => $price,
+            // false = usługa dla firm, niewidoczna w oknie vouchera
+            'voucher' => ! ServiceCatalog::isB2b($post->ID),
         ];
     }
 

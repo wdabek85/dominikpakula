@@ -44,3 +44,16 @@
       @endforeach
     </div>
   @endif
+
+  {{-- CTA pod akordeonem --}}
+  @if ($ctaHeading)
+    <div class="mt-8 flex flex-col items-start gap-4">
+      <div class="flex flex-col gap-2">
+        <h3 class="font-poppins font-semibold text-xl lg:text-2xl leading-snug text-black">{{ $ctaHeading }}</h3>
+        @if ($ctaText)
+          <p class="font-poppins text-base leading-relaxed text-black">{{ $ctaText }}</p>
+        @endif
+      </div>
+      <x-button variant="primary" :href="home_url('/kontakt/')" :label="$ctaButton" />
+    </div>
+  @endif

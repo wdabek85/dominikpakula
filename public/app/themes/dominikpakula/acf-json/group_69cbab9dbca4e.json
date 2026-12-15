@@ -50,7 +50,7 @@
             "name": "service_price",
             "aria-label": "",
             "type": "text",
-            "instructions": "",
+            "instructions": "Kwota („1400 zł”) albo tekst („Wycena indywidualna”) — tekst wyświetla się mniejszą czcionką i nie trafia do danych strukturalnych.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -64,6 +64,111 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_service_b2b",
+            "label": "Usługa dla firm",
+            "name": "service_b2b",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Usługa bez vouchera: znika z listy voucherów, a na jej stronie ukryte są „Kup dla kogoś” i domyślna lista „W cenie znajdziesz”.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "message": "",
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_service_cta_label",
+            "label": "Tekst przycisku",
+            "name": "service_cta_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Puste = wspólny tekst z „Ustawienia strony”.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Zapytaj o szkolenie",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_service_cta_note",
+            "label": "Dopisek pod przyciskiem",
+            "name": "service_cta_note",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Puste = wspólny tekst z „Ustawienia strony”.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_service_perk",
+            "label": "Atut nad ceną (z ptaszkiem)",
+            "name": "service_perk",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Puste = tekst gwarancji z „Ustawienia strony”.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Stacjonarnie lub online",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_service_topics",
+            "label": "Powiązane tematy bloga",
+            "name": "service_topics",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Jeden temat w wierszu. Puste = sekcja ukryta.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": "",
+            "allow_in_bindings": 0
         },
         {
             "key": "field_service_city",
@@ -174,5 +279,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1794873600
+    "modified": 1797324018
 }
