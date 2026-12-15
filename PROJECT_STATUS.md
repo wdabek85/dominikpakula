@@ -2226,7 +2226,7 @@ Decyzje usera: stopka = drugi rząd; „Zobacz też” = koniec treści; Article
 - **Do zrobienia przez usera:** dopisek vouchera „PDF do 23 grudnia, koperta do 18 grudnia” jest sezonowy — po świętach zmienić w Reklamy → Voucher na stylistę. Nowe reklamy / wstawki w poradnikach: dodaj w menu Reklamy, potem blok „Reklama” we wpisie.
 - **Zmiany perf z 02.12 nadal NIEZACOMMITOWANE** (świadomie poza tym deployem — decyzja usera).
 
-## Sesja 2026-12-15 — podstrona „Szkolenia dla firm” — LOKALNIE, niezacommitowane
+## Sesja 2026-12-15 — podstrona „Szkolenia dla firm” — WDROŻONE na staging + prod (merge 98b02df)
 - **Figma:** 1089:3692 (desktop), 1083:2031 (mobile). **Decyzje usera:** obecny styl bloków usług (nie 1:1 z Figmy), CTA → modal rezerwacji, usługa widoczna wszędzie poza voucherem. **Układ identyczny jak inne usługi** (FAQ i „Inne usługi” w lewej kolumnie, na dole opinie i blog) — nie jak w Figmie.
 - **Wpis:** CPT service `/uslugi/szkolenia-dla-firm/` (lokalnie ID 980, kolejność 60), zdjęcia 978 (hero) i 979 („Dlaczego warto”). Bloki: service-desc, why, what, process, faq.
 - **Nowe pola (wszystkie opcjonalne, puste = jak dotąd):**
@@ -2239,7 +2239,7 @@ Decyzje usera: stopka = drugi rząd; „Zobacz też” = koniec treści; Article
 - **Wszystkie usługi główne:** „Sprawdź też inne usługi” usunięte z sidebara (dublowało „Inne usługi” pod treścią); na podstronach miast zostaje. Napis na zdjęciu hero: `font-normal` zamiast `font-semibold`.
 - **Komponenty:** nowy `x-cta-banner` (link albo przycisk); `x-gift-banner` korzysta z niego.
 - **FAQ:** czas trwania, liczba uczestników i zakres (także dla kobiet) są ustalane indywidualnie pod potrzeby firmy (odpowiedź usera) — 9 pytań jak w Figmie.
-- **Do zrobienia:** tytuł i opis SEO w Rank Math, commit, wdrożenie.
+- **Do zrobienia:** tytuł i opis SEO w Rank Math (prod). Na prod ID 998, kopia bazy: `sql/backup/przed-szkolenia-20261215-095144.sql`.
 - **Wdrożenie treści:** migracja `migrations/2026-12-15-szkolenia-dla-firm.php` (zdjęcia w `migrations/assets/`, ikony i strony szukane po nazwie).
 - Kopia lokalnej bazy sprzed zmian: `sql/backup/przed-szkolenia-2026-12-15.sql`.
 - Zmiany wydajności z 2026-12-02 nadal niezacommitowane — nie mieszać z tym commitem.
